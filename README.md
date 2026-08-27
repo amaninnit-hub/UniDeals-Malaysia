@@ -42,4 +42,4 @@ Homepage with live deals, filtering, and search
 Admin dashboard with deal management
 
 <img width="1886" height="907" alt="image" src="https://github.com/user-attachments/assets/b46c1023-cb93-4a64-92c3-cfca9d901dee" />
-Deal detail page
+Saved deals page
