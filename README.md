@@ -36,10 +36,10 @@ This project took me through the full stack — from designing the database sche
 ## Screenshots
 
 <img width="1897" height="927" alt="image" src="https://github.com/user-attachments/assets/39347fd9-d7ee-418b-b8c7-45f9401cf9bb" />
-*Homepage with live deals, filtering, and search*
+Homepage with live deals, filtering, and search
 
 <img width="1872" height="822" alt="image" src="https://github.com/user-attachments/assets/0ddb0541-ca74-4acc-9cb3-2aed3537638a" />
-*Admin dashboard with deal management*
+Admin dashboard with deal management
 
 <img width="1886" height="907" alt="image" src="https://github.com/user-attachments/assets/b46c1023-cb93-4a64-92c3-cfca9d901dee" />
-*Deal detail page*
+Deal detail page
