@@ -7,13 +7,18 @@ require_once 'includes/db.php';
 $error = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $name = $_POST["name"];
-    $email = $_POST["email"];
+    $name = trim($_POST["name"]);
+    $email = trim($_POST["email"]);
     $password = $_POST["password"];
     $university_id = $_POST["university_id"];
 
-    if (strlen($password) < 6) {
+
+    if (empty($name) || empty($email) || empty($password) || empty($university_id)) {
+        $error = "Please fill in all fields.";
+    } elseif (strlen($password) < 6) {
         $error = "Password must be at least 6 characters long.";
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $error = "Please enter a valid email address.";
     } else {
         $stmt = mysqli_prepare($conn, "SELECT id FROM users WHERE email = ?");
         mysqli_stmt_bind_param($stmt, "s", $email);
@@ -36,30 +41,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             } else {
                 $error = "Something went wrong. Please try again.";
             }
-        }
-    }
-}
-
-    $stmt = mysqli_prepare($conn, "SELECT id FROM users WHERE email = ?");
-    mysqli_stmt_bind_param($stmt, "s", $email);
-    mysqli_stmt_execute($stmt);
-    $result = mysqli_stmt_get_result($stmt);
-
-    if (mysqli_num_rows($result) > 0) {
-        $error = "An account with this email already exists.";
-    } else {
-        $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
-
-        $stmt2 = mysqli_prepare($conn, "INSERT INTO users (name, email, password, university_id) VALUES (?, ?, ?, ?)");
-        mysqli_stmt_bind_param($stmt2, "sssi", $name, $email, $hashedPassword, $university_id);
-
-        if (mysqli_stmt_execute($stmt2)) {
-            $_SESSION["user_id"] = mysqli_insert_id($conn);
-            $_SESSION["user_name"] = $name;
-            header("Location: index.php");
-            exit();
-        } else {
-            $error = "Something went wrong. Please try again.";
         }
     }
 }
