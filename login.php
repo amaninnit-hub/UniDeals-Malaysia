@@ -1,5 +1,7 @@
 <?php
 session_start();
+$isLocalhost = ($_SERVER['SERVER_NAME'] == 'localhost' || $_SERVER['SERVER_NAME'] == '127.0.0.1');
+$basePath = $isLocalhost ? '/unideals' : '';
 require_once 'includes/db.php';
 
 $error = "";

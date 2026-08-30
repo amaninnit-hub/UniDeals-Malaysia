@@ -16,14 +16,14 @@
         </div>
         <div class="footer-links">
             <h4>Categories</h4>
-            <a href="/index.php?category=1">Food & Drinks</a>
-            <a href="/index.php?category=3">Tech & Gadgets</a>
-            <a href="/index.php?category=2">Transport</a>
-            <a href="/index.php?category=4">Lifestyle</a>
+            <a href="<?php echo $basePath; ?>/index.php?category=1">Food & Drinks</a>
+            <a href="<?php echo $basePath; ?>/index.php?category=2">Tech & Gadgets</a>
+            <a href="<?php echo $basePath; ?>/index.php?category=3">Transport</a>
+            <a href="<?php echo $basePath; ?>/index.php?category=4">Food & Drinks</a>
         </div>
     </div>
 </footer>
 
-<script src="/assets/js/app.js"></script>
+<script src="<?php echo $basePath; ?>/assets/js/app.js"></script>
 </body>
 </html>

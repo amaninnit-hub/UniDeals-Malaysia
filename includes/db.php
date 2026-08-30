@@ -17,7 +17,7 @@ if ($isLocalhost) {
 
     $host = "sql303.infinityfree.com";
     $user = "if0_42762333";
-    $password = "sZ8ZTGRsHus0u3";
+    $password = "YOUR_PASSWORD_HERE";
     $database = "if0_42762333_unideals";
 }
 

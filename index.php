@@ -16,14 +16,14 @@ $searchFilter = isset($_GET['search']) ? trim($_GET['search']) : null;
 
 <section class = "filters">
   <div class = "filters-container">
-    <a href="/index.php" class="filter-btn <?php echo !$categoryFilter ? 'active' : ''; ?>">
+    <a href="<?php echo $basePath; ?>/index.php" class="filter-btn <?php echo !$categoryFilter ? 'active' : ''; ?>">
       <i class="fas fa-fire"></i> All Deals
     </a>
     <?php
     $categories = mysqli_query($conn, "SELECT * FROM categories");
     while ($cat = mysqli_fetch_assoc($categories)):
     ?>
-    <a href="/index.php?category=<?php echo $cat['id']; ?>" class="filter-btn <?php echo ($categoryFilter == $cat['id']) ? 'active' : ''; ?>">
+    <a href="<?php echo $basePath; ?>/index.php?category=<?php echo $cat['id']; ?>" class="filter-btn <?php echo ($categoryFilter == $cat['id']) ? 'active' : ''; ?>">
       <i class="fas <?php echo $cat['icon']; ?>"></i>
       <?php echo $cat['name']; ?>
     </a>
@@ -44,28 +44,39 @@ $sql = "
     JOIN categories ON deals.category_id = categories.id
 ";
 
-if ($universityFilter) {
-    $sql .= " JOIN deal_universities ON deals.id = deal_universities.deal_id ";
-}
-
-$sql .= " WHERE deals.is_active = 1 ";
+$params = [];
+$types = "";
 
 if ($categoryFilter) {
-    $sql .= " AND deals.category_id = " . intval($categoryFilter);
+    $sql .= " AND deals.category_id = ?";
+    $params[] = intval($categoryFilter);
+    $types .= "i";
 }
 
 if ($universityFilter) {
-    $sql .= " AND deal_universities.university_id = " . intval($universityFilter);
+    $sql .= " AND deal_universities.university_id = ?";
+    $params[] = intval($universityFilter);
+    $types .= "i";
 }
 
 if ($searchFilter) {
-    $safeSearch = mysqli_real_escape_string($conn, $searchFilter);
-    $sql .= " AND (deals.title LIKE '%$safeSearch%' OR merchants.name LIKE '%$safeSearch%')";
+    $sql .= " AND (deals.title LIKE ? OR merchants.name LIKE ?)";
+    $searchTerm = "%" . $searchFilter . "%";
+    $params[] = $searchTerm;
+    $params[] = $searchTerm;
+    $types .= "ss";
 }
 
 $sql .= " ORDER BY deals.created_at DESC";
 
-$deals = mysqli_query($conn, $sql);
+$stmt = mysqli_prepare($conn, $sql);
+
+if (!empty($params)) {
+    mysqli_stmt_bind_param($stmt, $types, ...$params);
+}
+
+mysqli_stmt_execute($stmt);
+$deals = mysqli_stmt_get_result($stmt);
 
     if (mysqli_num_rows($deals) == 0):
       ?>
@@ -75,7 +86,7 @@ $deals = mysqli_query($conn, $sql);
       </div>
     <?php else: ?>
       <?php while ($deal = mysqli_fetch_assoc($deals)): ?>
-        <a href = "/deal.php?id=<?php echo $deal['id']; ?>" class = "deal-card" data-category = "<?php echo $deal['category_id']; ?>">
+        <a href="<?php echo $basePath; ?>/deal.php?id=<?php echo $deal['id']; ?>" class="deal-card" data-category = "<?php echo $deal['category_id']; ?>">
           <div class ="deal-card-image">
             <?php if ($deal['image_url']): ?>
               <img src = "<?php echo $deal['image_url']; ?>" alt = "<?php echo $deal['title']; ?>">

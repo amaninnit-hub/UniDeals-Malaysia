@@ -33,7 +33,7 @@ $savedDeals = mysqli_stmt_get_result($stmt);
             </div>
         <?php else: ?>
             <?php while ($deal = mysqli_fetch_assoc($savedDeals)): ?>
-            <a href="/deal.php?id=<?php echo $deal['id']; ?>" class="deal-card">
+            <a href="<?php echo $basePath; ?>/deal.php?id=<?php echo $deal['id']; ?>" class="deal-card">
                 <div class="deal-card-image">
                     <?php if ($deal['image_url']): ?>
                         <img src="<?php echo $deal['image_url']; ?>" alt="<?php echo htmlspecialchars($deal['title']); ?>">

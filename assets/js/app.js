@@ -2,7 +2,7 @@ const filterBtns = document.querySelectorAll('.filter-btn');
 const dealCards = document.querySelectorAll('.deal-card');
 
 function saveDeal(dealId, btn) {
-  fetch ('/save-deal.php', {
+  fetch(BASE_PATH + '/save-deal.php', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ deal_id: dealId })
@@ -14,6 +14,7 @@ function saveDeal(dealId, btn) {
     } else if (data.status === 'removed') {
       btn.classList.remove('saved');
     } else if (data.status === 'login') {
+      window.location.href = BASE_PATH + '/login.php';
     }
   });
 }

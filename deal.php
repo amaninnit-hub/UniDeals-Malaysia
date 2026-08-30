@@ -108,7 +108,7 @@ if (isset($_SESSION["user_id"])) {
                                 <i class="fas fa-external-link-alt"></i> Claim This Deal
                             </a>
                         <?php else: ?>
-                            <a href="/login.php" class="btn-claim">
+                            <a href="<?php echo $basePath; ?>/login.php" class="btn-claim">
                                 <i class="fas fa-lock"></i> Log In to Claim
                             </a>
                         <?php endif; ?>
